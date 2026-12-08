@@ -283,9 +283,16 @@ function reset(){
  show("intro");draw();
 }
 function fitMini(){
- var st=$("stage").getBoundingClientRect(),k=document.querySelector("[data-k=obj]").getBoundingClientRect();
- var room=k.top-st.top-10,w=1.25*Math.max(66,Math.min(112,room*575/524));
- $("mini").style.width=w+"px";
+ var sv=document.querySelector("#stage > svg"),m=sv.getScreenCTM(),st=$("stage").getBoundingClientRect();
+ /* tepi atas badan pesawat di sisi kanan (satuan gambar) */
+ function f(x){return x<=800?150:x>=880?238:150+(x-800)*88/80}
+ var w=Math.min(140,st.height*.45*575/524);
+ for(;w>56;w-=2){
+  var ux=(st.right-4-w-m.e)/m.a;
+  if(ux>=1050)break;
+  if(st.top+4+w*524/575+4<=f(ux)*m.d+m.f-6)break;
+ }
+ $("mini").style.width=Math.max(w,56)+"px";
 }
 addEventListener("resize",fitMini);addEventListener("orientationchange",function(){setTimeout(fitMini,200)});
 fitMini();setTimeout(fitMini,300);
